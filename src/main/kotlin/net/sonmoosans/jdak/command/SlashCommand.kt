@@ -63,7 +63,7 @@ data class SlashCommand(
 
     override fun build(): CommandData {
         return CommandDataImpl(name, description)
-            .setGuildOnly(guildOnly)
+            .setContexts(contexts(guildOnly))
             .setNameLocalizations(nameLocale ?: mapOf())
             .setDescriptionLocalizations(descriptionLocale ?: mapOf())
             .addOptions(
