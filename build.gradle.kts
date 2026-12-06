@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "gg.norisk"
-version = "2.0.1"
+version = "2.0.2"
 description = "Powerful Discord bot Framework based on JDA for Kotlin"
 
 tasks {
@@ -43,7 +43,7 @@ dependencies {
     compileOnly("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1")
     compileOnly("org.jetbrains.kotlin:kotlin-reflect:2.2.0")
     compileOnly("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
-    implementation("net.dv8tion:JDA:5.6.0")
+    implementation("net.dv8tion:JDA:6.5.0")
     compileOnly("com.github.minndevelopment:jda-ktx:0.12.0")
 }
 

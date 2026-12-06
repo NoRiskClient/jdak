@@ -16,7 +16,7 @@ sealed class ContextCommand(val name: String, val type: Command.Type): Applicati
 
     override fun build(): CommandData {
         val command =  CommandDataImpl(type, name)
-            .setGuildOnly(guildOnly)
+            .setContexts(contexts(guildOnly))
 
         permissions?.let {
             command.setDefaultPermissions(it)

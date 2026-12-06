@@ -1,5 +1,6 @@
 package net.sonmoosans.jdak.command
 
+import net.dv8tion.jda.api.interactions.InteractionContextType
 import net.dv8tion.jda.api.interactions.commands.DefaultMemberPermissions
 import net.dv8tion.jda.api.interactions.commands.build.CommandData
 import net.sonmoosans.jdak.listener.CommandKey
@@ -12,3 +13,7 @@ interface ApplicationCommand {
     fun build(): CommandData
     fun listen(builder: CommandListenerBuilder)
 }
+
+/** JDA 6 dropped `setGuildOnly`; guild only is the guild context alone, anything else is every context. */
+internal fun contexts(guildOnly: Boolean): Set<InteractionContextType> =
+    if (guildOnly) setOf(InteractionContextType.GUILD) else InteractionContextType.ALL
